@@ -1,0 +1,39 @@
+Class,MobileNetV2 Precision,MobileNetV2 Recall,MobileNetV2 F1,Support
+Apple - Apple scab,0.963,0.9685,0.9657,349
+Apple - Black rot,0.9898,1.0,0.9949,291
+Apple - Cedar apple rust,0.9928,0.9615,0.9769,286
+Apple - healthy,0.9672,0.9818,0.9744,330
+Blueberry - healthy,0.9923,0.9923,0.9923,260
+Cherry (including sour) - Powdery mildew,1.0,0.9928,0.9964,276
+Cherry (including sour) - healthy,1.0,0.9927,0.9963,274
+Corn (maize) - Cercospora leaf spot Gray leaf spot,0.9808,0.8327,0.9007,245
+Corn (maize) - Common rust ,1.0,0.9342,0.966,304
+Corn (maize) - Northern Leaf Blight,0.8295,0.9938,0.9042,323
+Corn (maize) - healthy,1.0,0.9969,0.9984,322
+Grape - Black rot,1.0,0.993,0.9965,286
+Grape - Esca (Black Measles),0.9932,1.0,0.9966,291
+Grape - Leaf blight (Isariopsis Leaf Spot),1.0,1.0,1.0,257
+Grape - healthy,1.0,1.0,1.0,268
+Orange - Haunglongbing (Citrus greening),0.9969,1.0,0.9984,318
+Peach - Bacterial spot,0.9923,0.9961,0.9942,258
+Peach - healthy,0.9924,1.0,0.9962,260
+"Pepper, bell - Bacterial spot",0.9933,0.9704,0.9817,304
+"Pepper, bell - healthy",0.9969,0.973,0.9848,333
+Potato - Early blight,1.0,0.9493,0.974,296
+Potato - Late blight,0.8808,0.9815,0.9284,271
+Potato - healthy,0.9928,0.9964,0.9946,276
+Raspberry - healthy,1.0,1.0,1.0,264
+Soybean - healthy,0.9875,0.9969,0.9922,318
+Squash - Powdery mildew,0.9961,1.0,0.998,254
+Strawberry - Leaf scorch,0.9965,1.0,0.9982,282
+Strawberry - healthy,1.0,1.0,1.0,250
+Tomato - Bacterial spot,0.937,0.9215,0.9292,242
+Tomato - Early blight,0.9688,0.9422,0.9553,329
+Tomato - Late blight,0.9116,0.9306,0.921,288
+Tomato - Leaf Mold,0.9137,0.9621,0.9373,264
+Tomato - Septoria leaf spot,0.9149,0.9021,0.9085,286
+Tomato - Spider mites Two-spotted spider mite,0.8962,0.9668,0.9301,241
+Tomato - Target Spot,0.9476,0.9922,0.9693,255
+Tomato - Tomato Yellow Leaf Curl Virus,0.9618,0.9837,0.9726,307
+Tomato - Tomato mosaic virus,0.9953,0.8123,0.8945,261
+Tomato - healthy,0.9751,0.9514,0.9631,288

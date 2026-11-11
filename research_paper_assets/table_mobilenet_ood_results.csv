@@ -1,0 +1,19 @@
+Class,MobileNetV2 Precision,MobileNetV2 Recall,MobileNetV2 F1,Support
+Apple - Apple scab,0.389,0.7,0.5,10
+Apple - Cedar apple rust,1.0,0.5,0.667,10
+Apple - healthy,0.583,0.778,0.667,9
+Corn (maize) - Cercospora leaf spot Gray leaf spot,0.333,0.25,0.286,4
+Corn (maize) - Common rust ,1.0,0.6,0.75,10
+Corn (maize) - Northern Leaf Blight,0.556,0.833,0.667,12
+"Pepper, bell - Bacterial spot",0.75,0.333,0.462,9
+"Pepper, bell - healthy",1.0,0.875,0.933,8
+Potato - Early blight,0.6,0.375,0.462,8
+Potato - Late blight,0.316,0.75,0.444,8
+Tomato - Bacterial spot,0.0,0.0,0.0,9
+Tomato - Early blight,1.0,0.111,0.2,9
+Tomato - Late blight,0.167,0.2,0.182,10
+Tomato - Leaf Mold,0.5,0.167,0.25,6
+Tomato - Septoria leaf spot,0.407,1.0,0.579,11
+Tomato - Tomato Yellow Leaf Curl Virus,0.8,0.667,0.727,6
+Tomato - Tomato mosaic virus,0.667,0.2,0.308,10
+Tomato - healthy,0.75,0.375,0.5,8

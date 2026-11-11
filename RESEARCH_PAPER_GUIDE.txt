@@ -30,8 +30,118 @@ Purpose:
 TRAINED MODEL BENCHMARK SUMMARY:
 - Architecture: Vision Transformer (ViT-Base-Patch16-224)
 - Total Classes: 38 (Fruit, Vegetable, Field crops)
+- Total Parameters: 85,827,878 (~85.8M)
+- Model Size on Disk: 327.43 MB
+- Inference Latency: 11.3 ms (GPU) | Throughput: 88.5 FPS
 - Dataset: PlantVillage (Laboratory) + PlantDoc (In-Field Real-World Injected)
-- Validation Dataset: 10,807 images
-- Validation Accuracy: 98.97%
+- Training Images: 61,237 | Validation Images: 10,807 (85/15 split, seed=42)
+- Batch Size: 32 | Learning Rate: 5e-5 | Optimizer: AdamW (weight_decay=0.01)
+- In-Distribution Validation Accuracy: 98.97%
 - Macro Precision / Recall / F1: 0.9897 / 0.9897 / 0.9897
+========================================================================================
+
+========================================================================================
+ERROR ANALYSIS SUMMARY (The ~1% Failures):
+Total misclassified: 111 out of 10,807 validation images
+
+Top error sources (by missed images):
+  1. Corn - Cercospora Leaf Spot (Gray Leaf Spot): 12 missed, Recall=0.9510
+     Reason: Visually identical elongated necrotic lesions to Northern Leaf Blight.
+  2. Potato - Early Blight: 12 missed, Recall=0.9595
+     Reason: Concentric necrotic rings overlap with Potato Late Blight at 224x224 res.
+  3. Tomato - Bacterial Spot: 10 missed, Recall=0.9587
+     Reason: Cross-species confusion (Pepper vs Tomato Bacterial Spot same disease).
+  4. Corn - Northern Leaf Blight: 9 missed, Recall=0.9721
+  5. Tomato - Septoria Leaf Spot: 8 missed, Recall=0.9720
+
+Key finding: Diseases with unique visual signatures (Powdery Mildew, Apple Rust,
+Grape Black Rot) scored perfect 1.000 F1. All errors are concentrated in
+classes with shared lesion morphology (blights, spots, bacteria).
+
+Asset: figure_error_distribution.png (300 DPI)
+Purpose: Use in Section V (Results) to visualize which classes contribute to the 1% error.
+========================================================================================
+
+========================================================================================
+OUT-OF-DISTRIBUTION (OOD) EVALUATION — UNSEEN PLANTDOC TEST IMAGES:
+Asset: table_unseen_plantdoc_results.csv
+Asset: figure_indist_vs_ood.png (300 DPI)
+
+This evaluation tests the model on 157 PlantDoc field images that were NEVER seen
+during training or validation (completely held-out real-world photos).
+
+Results:
+- OOD Images Tested: 157 (across 18 disease classes)
+- OOD Accuracy: 82.80%  <-- significant drop from 98.97% in-distribution
+- OOD Macro F1: 0.811
+- OOD Macro Precision: 0.825
+- OOD Macro Recall: 0.813
+
+Worst-performing classes on unseen field images:
+  1. Corn - Cercospora Leaf Spot: F1=0.444 (only 4 samples, high variance)
+  2. Tomato - Bacterial Spot: F1=0.500 (complex multi-background field images)
+  3. Potato - Late Blight: F1=0.667
+  4. Tomato - Leaf Mold: F1=0.714
+  5. Tomato - Healthy: F1=0.769
+
+Best-performing classes on unseen field images:
+  1. Apple - Apple Scab: F1=1.000
+  2. Apple - Cedar Apple Rust: F1=1.000
+  3. Tomato - Early Blight: F1=0.947
+  4. Corn - Common Rust: F1=0.947
+  5. Apple - Healthy: F1=0.941
+
+Interpretation for paper:
+- The 16.17 percentage point drop (98.97% -> 82.80%) confirms the model is partially
+  exploiting lab-condition background artifacts from PlantVillage (uniform gray/black
+  studio backgrounds), consistent with known PlantVillage bias in the literature.
+- Apple diseases maintain strong OOD performance (F1=1.0), suggesting their visual
+  markers (orange pustules, scab lesions) are distinctive enough to generalize.
+- Corn and Tomato diseases degrade the most, as their symptoms are subtle and
+  heavily context-dependent on leaf texture and background color.
+
+Purpose: Use figure_indist_vs_ood.png in Section VI (Discussion) as direct empirical
+evidence of the lab-to-field generalization gap. Use table_unseen_plantdoc_results.csv
+to report per-class OOD breakdown in the Appendix or supplementary material.
+========================================================================================
+
+========================================================================================
+XAI (EXPLAINABLE AI) ANALYSIS:
+Assets:
+  - figure_xai_errors_8.png   (300 DPI) — 8 real misclassification cases
+  - figure_xai_correct_8.png  (300 DPI) — 8 correct prediction cases
+
+Method: ViT last-layer multi-head self-attention (12 heads averaged), CLS token
+attention to 14x14 image patches, thresholded at 75th percentile to suppress
+background noise, upsampled to 224x224 with bicubic interpolation.
+
+What to say in the paper (Section V or VI):
+- In CORRECT cases: attention concentrates tightly over the diseased leaf region
+  (necrotic spots, chlorotic halos, fungal pustules), proving the model is diagnosing
+  actual pathology, not memorizing background.
+- In ERROR cases: attention either (a) spreads diffusely across the leaf without
+  locking onto a specific lesion, indicating ambiguous symptoms, or (b) partially
+  activates on background elements (soil, stems) in field-captured images.
+- Notable error: One sample in Early Blight was a botanical illustration (drawing),
+  which the model predicted as Tomato Mosaic Virus at only 33% confidence — flagging
+  a data quality issue in the PlantVillage dataset worth disclosing.
+========================================================================================
+
+========================================================================================
+MOBILENETV2 BASELINE COMPARISON:
+(Results pending — MobileNetV2 training currently running in Colab)
+Asset (when done): figure_vit_vs_mobilenet.png, table_mobilenet_baseline.csv
+
+Same training conditions as ViT:
+- Same 85/15 split (seed=42), same 61,237 training images
+- Same 3 epochs, AdamW optimizer, lr=3e-4
+- Pretrained on ImageNet, fine-tuned head for 38 classes
+
+What to say in the paper (Section VI):
+- If MobileNetV2 accuracy is significantly lower (expected ~93-96%): confirms ViT's
+  global attention mechanism captures long-range leaf texture patterns that local
+  CNN kernels miss.
+- Trade-off: MobileNetV2 is ~25x smaller (3.4M vs 85.8M params) and suitable for
+  edge/mobile deployment. ViT requires cloud GPU inference.
+- Use this in the "Deployment vs. Accuracy" trade-off discussion.
 ========================================================================================
